@@ -1,0 +1,34 @@
+
+======================================================================
+CICLO 1: Inyección SQL (OWASP A03)
+======================================================================
+Ataque: usuario = "admin' --", contraseña = 'lo-que-sea'
+   SQL ejecutado: SELECT * FROM usuarios_v1 WHERE username = 'admin' --' AND password = 'lo-que-sea'
+ v1 -> ACCESO CONCEDIDO (vulnerable)
+ v2 -> RECHAZADO (corregido)
+
+======================================================================
+CICLO 2: Contraseñas en texto plano (OWASP A02)
+======================================================================
+ v1 guarda en la BD: Admin#2026
+ v2 guarda en la BD: scrypt:32768:8:1$nGR5aL2p2bUBektB$6e5b32fa5907f1c760de3d4216412e8cd605...
+ Mismo texto, dos hashes distintos (sal aleatoria):
+    scrypt:32768:8:1$cjBpAa5gOro8oVHQ$8e495b5d9b5a1c15a6fe0c5ed7...
+    scrypt:32768:8:1$f9I7v4tLeGFY7IrK$f63b366b6fd91be9d116db769f...
+
+======================================================================
+CICLO 3: Control de acceso roto (OWASP A01)
+======================================================================
+ Usuario común escribe /admin/usuarios en la barra de direcciones
+ v1 -> lista de usuarios (vulnerable)
+ v2 -> 403 ACCESO DENEGADO (corregido)
+
+======================================================================
+CICLO 4: Enumeración de usuarios y fuerza bruta (OWASP A07)
+======================================================================
+ v1 con usuario inexistente -> El usuario no existe
+ v1 con clave incorrecta    -> Contraseña incorrecta
+ v2 con usuario inexistente -> Usuario o contraseña incorrectos
+ v2 con clave incorrecta    -> Usuario o contraseña incorrectos
+ v2 tras 5 fallos, con la clave CORRECTA -> Cuenta bloqueada temporalmente
+

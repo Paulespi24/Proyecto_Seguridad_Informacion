@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Panel{% endblock %}
+{% block encabezado %}Hola, {{ usuario['nombre'] }}{% endblock %}
+{% block subtitulo %}Resumen de tu cuenta y de la actividad de seguridad.{% endblock %}
+{% block contenido %}
+
+<section class="metricas">
+  <div class="metrica">
+    <span class="metrica-etiqueta">Tu rol</span>
+    <span class="metrica-valor"><span class="rol rol-{{ usuario['rol'] }} rol-grande">{{ usuario['rol'] }}</span></span>
+  </div>
+  <div class="metrica">
+    <span class="metrica-etiqueta">Mis notas privadas</span>
+    <span class="metrica-valor">{{ d.mis_notas }}</span>
+  </div>
+  {% if tiene_permiso('ver_bitacora') %}
+  <div class="metrica">
+    <span class="metrica-etiqueta">Usuarios registrados</span>
+    <span class="metrica-valor">{{ d.usuarios }}</span>
+  </div>
+  <div class="metrica metrica-alerta">
+    <span class="metrica-etiqueta">Intentos fallidos / bloqueados hoy</span>
+    <span class="metrica-valor">{{ d.fallidos_hoy }}</span>
+  </div>
+  {% endif %}
+</section>
+
+<div class="dos-columnas">
+  <section class="tarjeta">
+    <h2>Permisos de tu rol</h2>
+    <ul class="permisos">
+      <li class="{{ 'si' if tiene_permiso('ver_panel') else 'no' }}">Ver panel</li>
+      <li class="{{ 'si' if tiene_permiso('gestionar_notas') else 'no' }}">Gestionar sus notas privadas</li>
+      <li class="{{ 'si' if tiene_permiso('ver_bitacora') else 'no' }}">Consultar la bitácora de eventos</li>
+      <li class="{{ 'si' if tiene_permiso('gestionar_usuarios') else 'no' }}">Administrar usuarios y roles</li>
+    </ul>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Tu actividad reciente</h2>
+    {% if d.mis_eventos %}
+    <ul class="actividad">
+      {% for e in d.mis_eventos %}
+      <li>
+        <span class="punto punto-{{ e['resultado'] | lower }}"></span>
+        <div><strong>{{ e['accion'] }}</strong> <span class="tenue">{{ e['detalle'] }}</span>
+          <small>{{ e['fecha'] }}</small></div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="vacio">Sin actividad registrada.</p>
+    {% endif %}
+    <p class="tenue pequeno">Último acceso: {{ usuario['ultimo_acceso'] or '—' }}</p>
+  </section>
+</div>
+{% endblock %}

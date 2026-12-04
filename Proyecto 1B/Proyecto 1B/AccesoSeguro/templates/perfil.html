@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Mi perfil{% endblock %}
+{% block encabezado %}Mi perfil{% endblock %}
+{% block subtitulo %}Tus datos y el cambio de contraseña.{% endblock %}
+{% block contenido %}
+<div class="dos-columnas">
+  <section class="tarjeta">
+    <h2>Datos de la cuenta</h2>
+    <dl class="datos">
+      <dt>Usuario</dt><dd>{{ usuario['username'] }}</dd>
+      <dt>Nombre</dt><dd>{{ usuario['nombre'] }}</dd>
+      <dt>Correo</dt><dd>{{ usuario['email'] }}</dd>
+      <dt>Rol</dt><dd><span class="rol rol-{{ usuario['rol'] }}">{{ usuario['rol'] }}</span></dd>
+      <dt>Cuenta creada</dt><dd>{{ usuario['creado_en'] }}</dd>
+      <dt>Último acceso</dt><dd>{{ usuario['ultimo_acceso'] or '—' }}</dd>
+    </dl>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Cambiar contraseña</h2>
+    <form method="post" action="{{ url_for('cambiar_password') }}" autocomplete="off" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="campo"><span>Contraseña actual</span>
+        <input type="password" name="actual" maxlength="64" required></label>
+      <label class="campo"><span>Nueva contraseña</span>
+        <input type="password" name="nueva" maxlength="64" required data-fuerza>
+        <div class="fuerza"><div class="fuerza-barra"></div></div>
+        <small>Mínimo 8 caracteres con mayúscula, minúscula, número y carácter especial.</small>
+      </label>
+      <label class="campo"><span>Confirmar nueva contraseña</span>
+        <input type="password" name="confirmar" maxlength="64" required></label>
+      <button type="submit" class="btn btn-primario">Actualizar contraseña</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

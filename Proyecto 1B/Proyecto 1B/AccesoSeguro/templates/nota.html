@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}{{ nota['titulo'] }}{% endblock %}
+{% block encabezado %}{{ nota['titulo'] }}{% endblock %}
+{% block subtitulo %}Nota #{{ nota['id'] }} · creada el {{ nota['creado_en'] }}{% endblock %}
+{% block acciones %}<a class="btn btn-secundario" href="{{ url_for('notas') }}">Volver</a>{% endblock %}
+{% block contenido %}
+<article class="tarjeta nota-detalle">
+  <p>{{ nota['contenido'] }}</p>
+</article>
+{% endblock %}

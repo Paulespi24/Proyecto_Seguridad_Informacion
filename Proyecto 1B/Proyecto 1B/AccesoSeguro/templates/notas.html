@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titulo %}Mis notas{% endblock %}
+{% block encabezado %}Mis notas{% endblock %}
+{% block subtitulo %}Recurso protegido: cada usuario solo puede ver y borrar sus propias notas.{% endblock %}
+{% block contenido %}
+<div class="dos-columnas columnas-notas">
+  <section class="tarjeta">
+    <h2>Nueva nota</h2>
+    <form method="post" action="{{ url_for('notas') }}" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="campo">
+        <span>Título</span>
+        <input type="text" name="titulo" maxlength="80" required>
+      </label>
+      <label class="campo">
+        <span>Contenido</span>
+        <textarea name="contenido" rows="6" maxlength="1000" required></textarea>
+      </label>
+      <button type="submit" class="btn btn-primario">Guardar nota</button>
+    </form>
+  </section>
+
+  <section>
+    {% for n in notas %}
+    <article class="tarjeta nota">
+      <div class="nota-cabecera">
+        <a href="{{ url_for('ver_nota', nota_id=n['id']) }}"><h3>{{ n['titulo'] }}</h3></a>
+        <form method="post" action="{{ url_for('eliminar_nota', nota_id=n['id']) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="btn btn-peligro btn-chico" type="submit">Eliminar</button>
+        </form>
+      </div>
+      <p>{{ n['contenido'] }}</p>
+      <small class="tenue">#{{ n['id'] }} · {{ n['creado_en'] }}</small>
+    </article>
+    {% else %}
+    <div class="tarjeta vacio">Aún no tienes notas.</div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% with mensajes = get_flashed_messages(with_categories=true) %}
+  {% if mensajes %}
+  <div class="mensajes">
+    {% for categoria, grupo in mensajes | groupby(0) %}
+      <div class="alerta alerta-{{ categoria }}">
+        {% if grupo | length == 1 %}{{ grupo[0][1] }}
+        {% else %}<ul>{% for _, texto in grupo %}<li>{{ texto }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}

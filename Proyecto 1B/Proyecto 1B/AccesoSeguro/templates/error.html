@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block encabezado %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<section class="tarjeta error-caja">
+  <span class="error-codigo">{{ codigo }}</span>
+  <p>{{ texto }}</p>
+  <a class="btn btn-primario" href="{{ url_for('inicio') }}">Ir al inicio</a>
+</section>
+{% endblock %}
+{% block auth %}
+<div class="error-caja">
+  <span class="error-codigo">{{ codigo }}</span>
+  <h1 class="auth-titulo">{{ titulo }}</h1>
+  <p class="auth-sub">{{ texto }}</p>
+  <a class="btn btn-primario btn-bloque" href="{{ url_for('login') }}">Ir al inicio de sesión</a>
+</div>
+{% endblock %}

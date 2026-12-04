@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Bitácora{% endblock %}
+{% block encabezado %}Bitácora de eventos{% endblock %}
+{% block subtitulo %}Registro de accesos y acciones relevantes (últimos 200 eventos).{% endblock %}
+{% block contenido %}
+<form class="filtros" method="get" action="{{ url_for('bitacora') }}">
+  <input type="search" name="q" value="{{ buscar }}" placeholder="Buscar por usuario, acción o detalle" maxlength="50">
+  <select name="resultado">
+    <option value="">Todos los resultados</option>
+    {% for r in ['EXITOSO', 'FALLIDO', 'BLOQUEADO', 'RECHAZADO'] %}
+    <option value="{{ r }}" {{ 'selected' if filtro == r }}>{{ r | capitalize }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-secundario" type="submit">Filtrar</button>
+</form>
+
+<section class="tarjeta sin-relleno">
+  <div class="tabla-envoltura">
+  <table class="tabla tabla-compacta">
+    <thead><tr><th>Fecha</th><th>Usuario</th><th>IP</th><th>Acción</th><th>Resultado</th><th>Detalle</th></tr></thead>
+    <tbody>
+    {% for e in eventos %}
+      <tr>
+        <td class="tenue nowrap">{{ e['fecha'] }}</td>
+        <td><strong>{{ e['usuario'] }}</strong></td>
+        <td class="tenue">{{ e['ip'] }}</td>
+        <td><code>{{ e['accion'] }}</code></td>
+        <td><span class="resultado resultado-{{ e['resultado'] | lower }}">{{ e['resultado'] }}</span></td>
+        <td>{{ e['detalle'] }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="vacio">No hay eventos con ese filtro.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

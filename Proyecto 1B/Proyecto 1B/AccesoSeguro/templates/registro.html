@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Crear cuenta{% endblock %}
+{% block auth %}
+<h1 class="auth-titulo">Crear cuenta</h1>
+<p class="auth-sub">Las cuentas nuevas reciben el rol <strong>usuario</strong>.</p>
+{% include "_mensajes.html" %}
+
+<form method="post" action="{{ url_for('registro') }}" autocomplete="off" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="campo">
+    <span>Usuario</span>
+    <input type="text" name="username" value="{{ datos.username or '' }}" maxlength="20" required>
+    <small>4 a 20 caracteres: letras, números, punto o guion bajo.</small>
+  </label>
+  <label class="campo">
+    <span>Nombre completo</span>
+    <input type="text" name="nombre" value="{{ datos.nombre or '' }}" maxlength="60" required>
+  </label>
+  <label class="campo">
+    <span>Correo electrónico</span>
+    <input type="email" name="email" value="{{ datos.email or '' }}" maxlength="80" required>
+  </label>
+  <label class="campo">
+    <span>Contraseña</span>
+    <div class="con-ojo">
+      <input type="password" name="password" maxlength="64" required data-fuerza>
+      <button type="button" class="ojo" data-ojo aria-label="Mostrar contraseña">Ver</button>
+    </div>
+    <div class="fuerza"><div class="fuerza-barra"></div></div>
+    <small>Mínimo 8 caracteres con mayúscula, minúscula, número y carácter especial.</small>
+  </label>
+  <label class="campo">
+    <span>Confirmar contraseña</span>
+    <input type="password" name="confirmar" maxlength="64" required>
+  </label>
+  <button type="submit" class="btn btn-primario btn-bloque">Crear cuenta</button>
+</form>
+
+<p class="auth-pie">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión</a></p>
+{% endblock %}

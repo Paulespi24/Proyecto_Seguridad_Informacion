@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Nuevo usuario' if nuevo else 'Editar usuario' }}{% endblock %}
+{% block encabezado %}{{ 'Nuevo usuario' if nuevo else 'Editar: ' ~ datos.username }}{% endblock %}
+{% block subtitulo %}Los datos se validan en el servidor antes de guardarse.{% endblock %}
+{% block acciones %}<a class="btn btn-secundario" href="{{ url_for('admin_usuarios') }}">Volver</a>{% endblock %}
+{% block contenido %}
+<section class="tarjeta formulario-angosto">
+  <form method="post" autocomplete="off" novalidate
+        action="{{ url_for('admin_nuevo') if nuevo else url_for('admin_editar', uid=datos.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    {% if nuevo %}
+    <label class="campo"><span>Usuario</span>
+      <input type="text" name="username" value="{{ datos.username or '' }}" maxlength="20" required></label>
+    {% endif %}
+    <label class="campo"><span>Nombre completo</span>
+      <input type="text" name="nombre" value="{{ datos.nombre or '' }}" maxlength="60" required></label>
+    <label class="campo"><span>Correo electrónico</span>
+      <input type="email" name="email" value="{{ datos.email or '' }}" maxlength="80" required></label>
+
+    <div class="fila-campos">
+      <label class="campo"><span>Rol</span>
+        <select name="rol">
+          {% for r in ['usuario', 'auditor', 'admin'] %}
+          <option value="{{ r }}" {{ 'selected' if datos.rol == r }}>{{ r }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% if not nuevo %}
+      <label class="campo"><span>Estado</span>
+        <select name="activo">
+          <option value="1" {{ 'selected' if datos.activo }}>Activo</option>
+          <option value="0" {{ 'selected' if not datos.activo }}>Inactivo</option>
+        </select>
+      </label>
+      {% endif %}
+    </div>
+
+    <label class="campo"><span>{{ 'Contraseña' if nuevo else 'Nueva contraseña (opcional)' }}</span>
+      <input type="password" name="password" maxlength="64" {{ 'required' if nuevo }} data-fuerza>
+      <div class="fuerza"><div class="fuerza-barra"></div></div>
+      <small>Mínimo 8 caracteres con mayúscula, minúscula, número y carácter especial.</small>
+    </label>
+
+    <button type="submit" class="btn btn-primario">{{ 'Crear usuario' if nuevo else 'Guardar cambios' }}</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block auth %}
+<h1 class="auth-titulo">Iniciar sesión</h1>
+<p class="auth-sub">Ingresa tus credenciales para continuar.</p>
+{% include "_mensajes.html" %}
+
+<form method="post" action="{{ url_for('login') }}" autocomplete="off" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="campo">
+    <span>Usuario</span>
+    <input type="text" name="username" value="{{ username or '' }}" maxlength="20" required autofocus>
+  </label>
+  <label class="campo">
+    <span>Contraseña</span>
+    <div class="con-ojo">
+      <input type="password" name="password" maxlength="64" required>
+      <button type="button" class="ojo" data-ojo aria-label="Mostrar contraseña">Ver</button>
+    </div>
+  </label>
+  <button type="submit" class="btn btn-primario btn-bloque">Entrar</button>
+</form>
+
+<p class="auth-pie">¿No tienes cuenta? <a href="{{ url_for('registro') }}">Regístrate</a></p>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}Usuarios{% endblock %}
+{% block encabezado %}Gestión de usuarios{% endblock %}
+{% block subtitulo %}Solo el rol administrador puede ver y modificar esta sección.{% endblock %}
+{% block acciones %}<a class="btn btn-primario" href="{{ url_for('admin_nuevo') }}">+ Nuevo usuario</a>{% endblock %}
+{% block contenido %}
+<section class="tarjeta sin-relleno">
+  <div class="tabla-envoltura">
+  <table class="tabla">
+    <thead>
+      <tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Último acceso</th><th class="der">Acciones</th></tr>
+    </thead>
+    <tbody>
+    {% for u in usuarios %}
+      {% set bloqueado = u['bloqueado_hasta'] and u['bloqueado_hasta'] > ahora %}
+      <tr>
+        <td><div class="celda-usuario"><span class="avatar avatar-chico">{{ u['nombre'][:1] | upper }}</span>
+          <div><strong>{{ u['username'] }}</strong><small>{{ u['nombre'] }}</small></div></div></td>
+        <td class="tenue">{{ u['email'] }}</td>
+        <td><span class="rol rol-{{ u['rol'] }}">{{ u['rol'] }}</span></td>
+        <td>
+          {% if bloqueado %}<span class="estado estado-bloqueado">Bloqueado</span>
+          {% elif u['activo'] %}<span class="estado estado-activo">Activo</span>
+          {% else %}<span class="estado estado-inactivo">Inactivo</span>{% endif %}
+        </td>
+        <td class="tenue">{{ u['ultimo_acceso'] or '—' }}</td>
+        <td class="der"><div class="acciones-fila">
+          <a class="btn btn-secundario btn-chico" href="{{ url_for('admin_editar', uid=u['id']) }}">Editar</a>
+          {% if bloqueado %}
+          <form method="post" action="{{ url_for('admin_desbloquear', uid=u['id']) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-secundario btn-chico" type="submit">Desbloquear</button>
+          </form>
+          {% endif %}
+          {% if u['id'] != usuario['id'] %}
+          <form method="post" action="{{ url_for('admin_eliminar', uid=u['id']) }}" data-confirmar="¿Eliminar al usuario {{ u['username'] }}?">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-peligro btn-chico" type="submit">Eliminar</button>
+          </form>
+          {% endif %}
+        </div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/AccesoSeguro
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 9 items
+
+tests/test_seguridad.py::test_cp1_autenticacion_correcta PASSED          [ 11%]
+tests/test_seguridad.py::test_cp2_autenticacion_incorrecta PASSED        [ 22%]
+tests/test_seguridad.py::test_cp2b_bloqueo_por_intentos PASSED           [ 33%]
+tests/test_seguridad.py::test_cp3_acceso_no_autorizado PASSED            [ 44%]
+tests/test_seguridad.py::test_cp3b_idor_nota_ajena PASSED                [ 55%]
+tests/test_seguridad.py::test_cp4_validacion_entradas PASSED             [ 66%]
+tests/test_seguridad.py::test_cp5_gestion_sesiones PASSED                [ 77%]
+tests/test_seguridad.py::test_extra_contrasenas_con_hash PASSED          [ 88%]
+tests/test_seguridad.py::test_extra_cabeceras_seguridad PASSED           [100%]
+
+============================== 9 passed in 2.70s ===============================
